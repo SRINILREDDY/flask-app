@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flask connection check</title>
+  <style>
+    body { font: 1.1rem/1.5 system-ui, sans-serif; max-width: 36rem; margin: 12vh auto; padding: 1rem; }
+    button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Flask connection check</h1>
+    <button id="check" type="button">Call /api/hello</button>
+    <p id="result" role="status"></p>
+  </main>
+  <script>
+    const result = document.querySelector("#result");
+    document.querySelector("#check").addEventListener("click", async () => {
+      result.textContent = "Waiting for a response…";
+      try {
+        const response = await fetch("/api/hello", { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const data = await response.json();
+        result.textContent = data.message;
+      } catch (error) {
+        result.textContent = "Request failed: " + error.message;
+      }
+    });
+  </script>
+</body>
+</html>
