@@ -19,7 +19,7 @@ pipeline {
             }
             stage('deploy'){
                 steps{
-                    dockerDeploy('docker compose down')
+                    dockerDeploy()
                 }
             }
             stage('test'){
