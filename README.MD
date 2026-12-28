@@ -53,5 +53,5 @@ Nginx exited with host not found in upstream "backend".
 The Flask container was named my-app and had no backend alias. Using proxy_pass http://my-app:5000; in the Nginx config aligned the upstream with the container name. After changing the config, rebuild the frontend image and recreate its container.
 
 A request to /api returned HTTP 404.
-
+wd
 Flask defines /api/hello. Requesting that exact path through Nginx returned the expected JSON.
