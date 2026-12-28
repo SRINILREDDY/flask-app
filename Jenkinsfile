@@ -1,4 +1,4 @@
-@Library("shared") _
+@Library("srinil") _
 pipeline {
     agent {label 'srinil'}
     stages{
